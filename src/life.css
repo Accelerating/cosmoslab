@@ -1,0 +1,144 @@
+.life-caption {
+  max-width: 38%;
+  overflow-wrap: anywhere;
+  position: absolute;
+  left: 8.4%;
+  top: 17%;
+  color: #becfea;
+  text-shadow: 0 1px 10px #000;
+  pointer-events: none;
+}
+.life-caption span {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.life-caption h1 {
+  font-size: clamp(28px, 3vw, 48px);
+  letter-spacing: 0.08em;
+  margin: 4px 0;
+  font-weight: 520;
+  color: white;
+}
+.life-caption small {
+  font-size: 14px;
+  color: #cfddf6;
+}
+.life-panel .choices {
+  margin: 16px 0;
+}
+.life-result {
+  border-left: 2px solid var(--orange);
+  padding-left: 12px;
+  margin: 12px 0;
+}
+.life-result b {
+  font-weight: 550;
+  color: #ffd9a0;
+  font-size: 16px;
+}
+.life-result small {
+  margin-top: 3px;
+}
+.life-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 15px;
+  margin: 12px 0;
+}
+.life-grid span,
+.life-plot div {
+  font-size: 12px;
+  color: #9badc8;
+}
+.life-grid b {
+  display: block;
+  font-size: 15px;
+  color: #f3f7ff;
+  font-weight: 520;
+}
+.life-plot {
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+.life-plot div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+  color: #77d7ff;
+}
+.life-plot span:first-child {
+  color: var(--orange);
+}
+.life-plot small {
+  margin-left: auto;
+  font-size: 11px;
+}
+.life-plot svg {
+  width: 100%;
+  height: clamp(46px, 9vh, 88px);
+  display: block;
+}
+.life-play button,
+.life-log {
+  font-size: 13px;
+}
+.life-panel .life-log {
+  width: 100%;
+  color: #9de3ff;
+  padding: 8px;
+}
+.life-panel > small {
+  text-align: center;
+  font-size: 11px;
+}
+@media (max-height: 720px) {
+  .panel.right.life-panel:not(.folded) {
+    top: 69px;
+    max-height: calc(100% - 152px);
+    padding-block: 12px;
+  }
+  .life-panel .choices,
+  .life-result,
+  .life-grid {
+    margin: 8px 0;
+  }
+  .life-plot {
+    padding: 5px 0;
+  }
+  .life-grid {
+    row-gap: 5px;
+  }
+  .life-panel .life-log {
+    padding: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .life-caption {
+    max-width: 38%;
+    overflow-wrap: anywhere;
+    left: 4%;
+    top: 10%;
+  }
+  .life-caption small,
+  .life-caption span {
+    font-size: 11px;
+  }
+  .life-caption h1 {
+    font-size: 20px;
+  }
+  .panel.right.life-panel:not(.folded) {
+    top: auto;
+    bottom: 132px;
+    max-height: 39vh;
+    width: calc(100% - 20px);
+  }
+  .life-panel .life-plot {
+    display: none;
+  }
+}
+
+.choices.life-ages {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}

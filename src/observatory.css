@@ -1,0 +1,356 @@
+.telescope-link,
+.study-options button {
+  color: #d3c7ff;
+  background: #a58afa17;
+  border: 1px solid #b497ff40;
+}
+.study-options {
+  margin-bottom: 8px;
+}
+.brand,
+.god {
+  white-space: nowrap;
+}
+@media (max-width: 1390px) {
+  header {
+    gap: 7px;
+  }
+  .lab-link {
+    padding: 7px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}
+@media (max-width: 1280px) {
+  header:has(.god) .encounter-link {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  header .encounter-link {
+    display: none;
+  }
+}
+@media (max-width: 1010px) {
+  header .telescope-link {
+    display: none;
+  }
+}
+.observatory {
+  --accent: #ffc071;
+  --line: #c4d5ff24;
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-rows: 65px 1fr 84px;
+  background: #040711;
+  color: #eff4ff;
+  overflow: hidden;
+}
+.observatory.compact {
+  --accent: #b9c6ff;
+}
+.study-top,
+.study-head,
+.study-tabs,
+.study-presets,
+.study-time,
+.study-readings,
+.disk-measures {
+  display: flex;
+  align-items: center;
+}
+.study-top {
+  position: relative;
+  z-index: 1;
+  grid-column: 1/-1;
+  padding: 0 20px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: #090f1bef;
+}
+.study-top > button {
+  color: #ced9ec;
+}
+.study-tabs,
+.study-presets {
+  border-radius: 11px;
+  gap: 3px;
+  padding: 3px;
+  background: #02071399;
+  border: 1px solid var(--line);
+}
+.study-tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.study-tabs button {
+  padding: 7px 21px;
+}
+.study-presets button {
+  flex: 1;
+  font-size: 12px;
+  padding: 4px;
+  color: #b8c5da;
+}
+.study-presets .lit,
+.study-tabs .lit {
+  background: #263349;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px #bacffe1c;
+}
+.study-stage {
+  position: relative;
+  grid-column: 1;
+  grid-row: 2;
+  min-height: 0;
+  isolation: isolate;
+}
+.study-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.study-caption,
+.study-readings,
+.disk-measures,
+.study-fail {
+  position: absolute;
+  pointer-events: none;
+  text-shadow: 0 1px 6px #000;
+}
+.study-caption {
+  left: 4%;
+  top: 5%;
+}
+.study-caption strong {
+  font-size: 21px;
+  letter-spacing: 0.45px;
+}
+.study-caption small {
+  color: #b5c4dc;
+}
+.study-readings,
+.disk-measures {
+  left: 0;
+  right: 0;
+  bottom: 4%;
+  text-align: center;
+}
+.study-readings > div,
+.disk-measures > div {
+  flex: 1;
+}
+.study-readings strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.9;
+}
+.study-readings em {
+  font-size: 13px;
+  color: var(--accent);
+  font-style: normal;
+  border: 1px solid #ffb2516b;
+  padding: 1px 5px;
+  border-radius: 6px;
+  vertical-align: 2px;
+}
+.study-readings span {
+  font-size: 13px;
+  color: #d2ddf0;
+}
+.disk-measures {
+  font-size: 15px;
+  font-weight: 550;
+}
+.study-readings small,
+.disk-measures small {
+  color: #aabbd7;
+}
+.study-panel {
+  grid-column: 2;
+  grid-row: 2/-1;
+  background: linear-gradient(145deg, #10192b, #080e19);
+  border-left: 1px solid var(--line);
+  padding: 19px 21px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.study-head {
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+.study-head h2 {
+  font-size: 17px;
+  letter-spacing: 0.6px;
+}
+.study-head button {
+  color: #b5c4e1;
+  padding: 6px;
+}
+.study-slide {
+  display: block;
+  color: #d9e4f7;
+  font-size: 13px;
+  margin: 18px 0 14px;
+}
+.study-slide b {
+  float: right;
+  color: var(--accent);
+  font-weight: 500;
+}
+.study-slide input {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  margin: 7px 0 0;
+  accent-color: var(--accent);
+}
+.study-track {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.study-track .study-slide {
+  margin-bottom: 6px;
+}
+.study-track small {
+  margin: 5px 0 9px;
+}
+.study-track .study-action {
+  font-size: 13px;
+  color: var(--accent);
+  padding: 7px 2px 2px;
+}
+.study-note {
+  margin: 13px 0;
+  line-height: 1.7;
+}
+.study-time {
+  grid-row: 3;
+  grid-column: 1;
+  gap: 22px;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  background: #0a101d;
+  padding: 0 5%;
+}
+.study-time .study-slide {
+  width: 100%;
+  margin: 0;
+}
+.study-time .play {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  color: #101322;
+  background: var(--accent);
+  flex: none;
+}
+.study-info {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  width: min(370px, 90%);
+  padding: 20px;
+  z-index: 3;
+  background: #101827f7;
+  line-height: 1.75;
+}
+.study-info p {
+  font-size: 13px;
+  color: #c1cde1;
+}
+.study-fail {
+  color: #e0e8ff;
+  top: 40%;
+  left: 15%;
+  width: 70%;
+  text-align: center;
+}
+@media (max-height: 650px) {
+  .study-panel {
+    padding: 12px 18px;
+  }
+  .study-head {
+    margin-bottom: 7px;
+  }
+  .study-slide {
+    margin: 11px 0 9px;
+  }
+  .study-note {
+    margin: 10px 0;
+  }
+  .observatory {
+    grid-template-rows: 58px 1fr 72px;
+  }
+}
+@media (max-width: 760px) {
+  .observatory {
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px minmax(245px, 45vh) 68px 1fr;
+    overflow: auto;
+  }
+  .study-top {
+    padding: 0 6px;
+  }
+  .study-top > button {
+    font-size: 12px;
+    gap: 3px;
+    padding: 7px;
+  }
+  .study-top > button span,
+  .study-tabs svg {
+    display: none;
+  }
+  .study-tabs {
+    position: static;
+    transform: none;
+  }
+  .study-tabs button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .study-panel {
+    grid-column: 1;
+    grid-row: 4;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    min-height: 210px;
+  }
+  .study-caption {
+    top: 3%;
+    left: 4%;
+  }
+  .study-caption strong {
+    font-size: 15px;
+  }
+  .study-readings strong,
+  .disk-measures {
+    font-size: 13px;
+  }
+  .study-readings span,
+  .study-readings small,
+  .disk-measures small {
+    font-size: 11px;
+  }
+  .study-readings,
+  .disk-measures {
+    bottom: 2%;
+  }
+}
+@media (max-width: 1310px) {
+  header .accretion-link {
+    display: none;
+  }
+}
+@media (max-width: 1420px) {
+  header:has(.god) .accretion-link {
+    display: none;
+  }
+}

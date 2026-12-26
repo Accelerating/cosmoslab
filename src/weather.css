@@ -1,0 +1,234 @@
+.weather-switch,
+.weather-key,
+.weather-summary {
+  position: absolute;
+  left: 44.6%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #b6c7dd;
+  white-space: nowrap;
+}
+.weather-switch {
+  top: 12.4%;
+  width: 215px;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 11px;
+}
+.weather-key {
+  bottom: 17%;
+  text-shadow: 0 1px 4px #000;
+}
+.weather-key i {
+  width: 130px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #09142b, #217dc9, #cffaff);
+}
+.weather-key i.heat {
+  background: linear-gradient(90deg, #38298a, #1fabe8, #ffd664, #e12110);
+}
+.weather-summary {
+  bottom: 17%;
+  text-shadow: 0 1px 5px #000;
+}
+.weather-summary span {
+  height: 11px;
+  border-left: 1px solid #ffffff44;
+  margin: 0 5px;
+}
+.weather-summary svg,
+.water-pools svg {
+  width: 15px;
+  height: 15px;
+  color: var(--orange);
+}
+.weather-panel .heading > svg {
+  color: #9adeff;
+}
+.weather-panel .heading {
+  margin: 0;
+}
+.weather-panel .star-control {
+  border: 0;
+  padding: 0;
+  margin: 6px 0 10px;
+}
+.weather-panel .star-control strong {
+  color: var(--orange);
+}
+.weather-tabs,
+.weather-actions,
+.belt-labels,
+.belt-chart,
+.water-pools > div {
+  display: flex;
+  align-items: center;
+}
+.weather-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.weather-tabs button {
+  flex: 1;
+  padding: 8px 0;
+  font-size: 13px;
+  border-radius: 0;
+  color: #94a5bf;
+  border-bottom: 2px solid transparent;
+}
+.weather-tabs .current {
+  border-bottom-color: #84dbfe;
+  color: #aee6ff;
+}
+.weather-data {
+  padding: 10px 0;
+}
+.weather-data small {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.weather-data .mixbar {
+  margin: 5px 0 10px;
+  height: 6px;
+}
+.water-pools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  margin-bottom: 8px;
+}
+.water-pools > div {
+  gap: 6px;
+  color: #adbbd1;
+  font-size: 12px;
+}
+.water-pools b {
+  color: #edf3ff;
+  font-weight: 500;
+  margin-left: auto;
+  font-size: 13px;
+}
+.weather-actions {
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+.weather-actions button {
+  flex: 1;
+  padding: 8px 5px;
+  font-size: 13px;
+}
+.belt-chart {
+  gap: 2px;
+  height: 58px;
+}
+.belt-chart button {
+  height: 100%;
+  flex: 1;
+  align-items: end;
+  padding: 2px;
+  opacity: 0.7;
+  border-radius: 4px;
+}
+.belt-chart button:hover,
+.belt-chart .chosen {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+.belt-chart i {
+  width: 100%;
+  border-radius: 2px;
+}
+.belt-labels {
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+.belt-labels button {
+  padding: 3px 0;
+}
+@media (max-height: 740px) {
+  .weather-panel .climate-line {
+    min-height: 24px;
+  }
+  .weather-panel .star-control {
+    margin: 0 0 3px;
+  }
+  .weather-data {
+    padding: 6px 0;
+  }
+  .weather-tabs button {
+    padding-block: 5px;
+  }
+  .weather-actions {
+    padding-top: 6px;
+  }
+  .weather-panel .weather-actions button {
+    padding-block: 6px;
+  }
+  .weather-panel .belt-chart {
+    height: 42px;
+  }
+}
+@media (max-width: 1000px) {
+  .weather-switch,
+  .weather-summary,
+  .weather-key {
+    left: 42%;
+  }
+  .weather-summary {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .weather-switch,
+  .weather-key {
+    left: 50%;
+  }
+  .weather-switch {
+    top: 8%;
+    padding: 1px;
+  }
+  .weather-key {
+    bottom: 55.5%;
+    left: 62%;
+  }
+  .weather-summary {
+    display: none;
+  }
+  .weather-screen .env-title {
+    top: 9%;
+    left: 10px;
+    width: 21vw;
+  }
+  .weather-screen .env-title h1 {
+    font-size: 18px;
+  }
+  .weather-screen .env-title small {
+    display: none;
+  }
+  .weather-screen .climate-readout {
+    bottom: 56%;
+    left: 12px;
+  }
+  .weather-screen .reading {
+    font-size: 16px;
+  }
+  .weather-screen .panel.right.weather-panel {
+    width: calc(100% - 20px);
+    max-width: none;
+    top: 45%;
+    max-height: calc(55% - 143px);
+    padding: 8px 14px;
+  }
+  .weather-screen .weather-actions {
+    flex-wrap: wrap;
+  }
+  .weather-screen .climate-line {
+    min-height: 24px;
+  }
+}

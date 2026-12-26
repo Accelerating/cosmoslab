@@ -1,0 +1,128 @@
+.hydro-switch {
+  margin: 8px 0;
+}
+.hydro-switch button {
+  flex: 1;
+}
+.hydro-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.hydro-count .choices {
+  margin: 0;
+  flex: 1;
+}
+.hydro-count button {
+  height: 27px;
+}
+.hydro-report {
+  margin: 13px 0 8px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #16263d, #0a121f);
+  border: 1px solid #a4bbee22;
+  font-size: 13px;
+}
+.hydro-report strong {
+  font-size: 15px;
+  color: #a3e4ff;
+  font-weight: 540;
+}
+.hydro-report span {
+  float: right;
+  color: #cfdae9;
+  font-size: 12px;
+}
+.hydro-report .hydro-line {
+  background: #ff9d52;
+  height: 4px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.hydro-line i {
+  display: block;
+  height: 100%;
+  background: #60ccff;
+}
+.hydro-report div {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.hydro-report b {
+  float: right;
+  color: #eef6ff;
+  font-weight: 500;
+}
+.hydro-report small {
+  margin: 4px 0;
+  font-size: 11px;
+}
+.hydro-note {
+  font-size: 11px;
+  text-align: center;
+  margin-top: 8px;
+}
+.hydro-views button {
+  height: 29px;
+  background: #80bfff0f;
+  color: #a6ddff;
+  font-size: 13px;
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  .panel.right.encounter-panel:not(.folded) {
+    top: 69px;
+    max-height: calc(100% - 147px);
+    padding: 10px 15px;
+  }
+  .encounter-panel .lab-head {
+    height: 26px;
+  }
+  .encounter-panel .lab-range,
+  .encounter-panel .presets,
+  .encounter-panel .lab-controls,
+  .hydro-note {
+    margin-top: 6px;
+  }
+  .encounter-panel .presets button,
+  .hydro-switch button {
+    height: 28px;
+  }
+  .encounter-panel .lab-range input {
+    margin: 2px 0;
+  }
+  .hydro-report {
+    margin: 7px 0;
+    padding: 7px 10px;
+  }
+  .hydro-report div,
+  .hydro-report .hydro-line {
+    margin-top: 3px;
+  }
+  .hydro-report small {
+    margin: 2px 0;
+  }
+  .hydro-note {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 645px) {
+  .configuring .hydro-report .specific-heat,
+  .configuring .hydro-report div:not(.hydro-line) {
+    display: none;
+  }
+  .configuring .hydro-report {
+    font-size: 12px;
+  }
+  .configuring .hydro-switch {
+    margin: 4px 0;
+  }
+  .configuring .hydro-switch button,
+  .hydro-count button {
+    height: 25px;
+  }
+}

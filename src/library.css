@@ -1,0 +1,242 @@
+.library {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: auto;
+  background: radial-gradient(ellipse at 30% 0, #17284488, transparent 70%), #050b16f7;
+  scrollbar-width: thin;
+}
+.library-shelf {
+  width: min(1100px, 93%);
+  margin: 0 auto;
+  padding: 24px 0 55px;
+}
+.library-bar,
+.library-bar div,
+.library-filters,
+.sample-grid b,
+.branch-tip,
+.sample-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.library-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.library-bar button {
+  justify-self: start;
+  color: #c1cee2;
+  padding-left: 6px;
+}
+.library-bar div {
+  font-size: 19px;
+  font-weight: 600;
+}
+.library-bar div svg,
+.branch-tip svg {
+  color: #8adaff;
+}
+.library-bar small {
+  justify-self: end;
+}
+.library-filters {
+  margin: 20px 0;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.library-filters button {
+  font-size: 13px;
+  color: #b6c7df;
+  border: 1px solid transparent;
+}
+.library-filters button[aria-pressed='true'] {
+  background: #ffb25517;
+  border-color: #ffb25550;
+  color: #ffbf75;
+}
+.library-filters small {
+  margin-left: auto;
+}
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.sample-grid button,
+.feature {
+  border: 1px solid #b8d8ff24;
+  border-radius: 15px;
+  background: #101b2d;
+  overflow: hidden;
+}
+.sample-grid button {
+  display: block;
+  white-space: normal;
+  text-align: left;
+  padding: 0;
+  transition:
+    border-color 0.18s,
+    background 0.18s;
+}
+.sample-grid button:hover {
+  background: #16253b;
+  border-color: #8adaff88;
+}
+.sample-grid img,
+.feature > img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 2.24;
+}
+.sample-grid button div {
+  padding: 13px 17px 16px;
+}
+.sample-grid b {
+  font-size: 16px;
+  font-weight: 550;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.sample-grid b svg {
+  color: #92daf8;
+}
+.sample-grid small {
+  min-height: 3.3em;
+  color: #a9bbd2;
+}
+.feature {
+  margin: 5vh auto 0;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+}
+.feature > img {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 350px;
+}
+.feature > div {
+  padding: 28px;
+}
+.feature h1 {
+  font-size: 25px;
+  margin: 4px 0;
+}
+.feature small:first-child {
+  color: #8adaff;
+}
+.feature .wide {
+  margin: 18px 0;
+}
+.feature small:last-child {
+  margin-top: 16px;
+}
+.feature .branch-tip {
+  font-size: 12px;
+  color: #9fd9f5;
+}
+.sample-mark {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px;
+  color: #cfe6ff;
+}
+.sample-mark svg:last-child {
+  margin-left: auto;
+}
+.library-link {
+  color: #a0e7ee;
+  background: #6fefed0d;
+  border: 1px solid #61dbdc38;
+  height: 38px;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #96dcff;
+  outline-offset: 2px;
+}
+@media (max-width: 1640px) {
+  header .nebula-link {
+    display: none;
+  }
+}
+@media (max-width: 1330px) {
+  header .telescope-link {
+    display: none;
+  }
+}
+@media (max-width: 1120px) {
+  header .encounter-link {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .sample-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feature {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+  .feature > img {
+    aspect-ratio: 2.5;
+    min-height: auto;
+  }
+  .feature > div {
+    padding: 20px;
+  }
+  header .lab-link {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .library-bar small,
+  .library-filters small,
+  .library-link span {
+    display: none;
+  }
+  .library-bar button {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .library-filters button {
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+  .sample-grid {
+    grid-template-columns: 1fr;
+  }
+  .library-shelf {
+    padding-top: 14px;
+  }
+  .library-link {
+    padding: 0;
+    width: 34px;
+  }
+}
+.worker-failure {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 10px 14px;
+  font-size: 13px;
+  max-width: 80%;
+}
+.worker-failure button {
+  color: #ffbc70;
+  display: inline-flex;
+}
+.compat {
+  pointer-events: auto;
+}
+.compat button {
+  background: #234060;
+}

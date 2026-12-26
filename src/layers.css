@@ -1,0 +1,392 @@
+.slice {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #060b14;
+  color: #eef4ff;
+  --aqua: #89d9ef;
+  --pad: clamp(15px, 2vw, 38px);
+}
+.slice-top,
+.slice-foot,
+.slice h3,
+.slice-slider span,
+.slice-chart div,
+.slice-summary {
+  display: flex;
+  align-items: center;
+}
+.slice-top,
+.slice-foot {
+  padding: 12px var(--pad);
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  background: #0d1320;
+}
+.slice-top div {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 16px;
+}
+.slice-top span,
+.slice small,
+.slice dt,
+.slice-foot,
+.slice-chart button,
+.slice h3 button {
+  color: var(--muted);
+}
+.slice-top button:first-child {
+  padding-left: 0;
+}
+.slice-foot {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  font-size: 12px;
+  justify-content: space-between;
+}
+.slice-foot em,
+.slice [role='alert'] {
+  color: #ffb36b;
+  font-style: normal;
+}
+.slice-body {
+  display: grid;
+  grid-template-columns: clamp(224px, 22vw, 350px) minmax(0, 1fr) clamp(264px, 26vw, 400px);
+  overflow: auto;
+}
+.slice-control,
+.slice-read {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: clamp(9px, 1.8vh, 22px);
+  background: #0b111c;
+  padding: 20px var(--pad);
+  overflow: auto;
+}
+.slice-control {
+  border-left: 1px solid var(--line);
+}
+.slice-read {
+  border-right: 1px solid var(--line);
+}
+.slice h3 {
+  margin: 0;
+  gap: 9px;
+  font-weight: 550;
+  font-size: 16px;
+}
+.slice h3 svg {
+  width: 18px;
+  color: var(--aqua);
+}
+.slice h3 button,
+.slice-chart small {
+  font-size: 12px;
+  margin-left: auto;
+  padding: 0;
+}
+.slice-control .choices {
+  display: flex;
+  margin-top: 5px;
+}
+.slice-slider {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: #bbc7da;
+}
+.slice-slider span,
+.slice-foot {
+  justify-content: space-between;
+}
+.slice-slider b {
+  color: #f5f7ff;
+  font-weight: 500;
+}
+.slice input[type='range'] {
+  margin: 0;
+  width: 100%;
+  height: 15px;
+  cursor: pointer;
+  --track: var(--orange);
+  accent-color: var(--track);
+  appearance: none;
+  background:
+    linear-gradient(var(--track), var(--track)) left center / 0 4px no-repeat,
+    linear-gradient(#364257, #364257) left center / 100% 4px no-repeat;
+}
+.slice-slider:nth-child(-n + 5) input,
+.slice-chart input {
+  --track: var(--aqua);
+}
+.slice input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 100%;
+  background: var(--track);
+  width: 13px;
+  height: 13px;
+  box-shadow: 0 0 0 2px #0b111c;
+}
+.slice input[type='range']::-moz-range-thumb {
+  border: 0;
+  background: var(--track);
+  box-shadow: 0 0 0 2px #0b111c;
+}
+.slice-surface {
+  font-size: 13px;
+  color: var(--aqua);
+  padding: 4px 0;
+  justify-content: flex-start;
+}
+.slice-km {
+  font-size: clamp(27px, 2.7vw, 46px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+.slice-km small {
+  display: inline;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.slice-phase {
+  color: var(--orange);
+  margin-top: -6px;
+}
+.slice dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(6px, 1.65vh, 18px) 6px;
+  font-size: 13px;
+}
+.slice dd {
+  margin: 0;
+  text-align: right;
+}
+.slice-chart {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.slice-chart div {
+  gap: 12px;
+  font-size: 12px;
+  color: var(--aqua);
+}
+.slice-chart span:first-child {
+  color: var(--orange);
+}
+.slice-chart svg {
+  width: 100%;
+  height: clamp(40px, 9vh, 102px);
+  margin: 8px 0 0;
+  display: block;
+}
+.slice-chart button {
+  padding: 0;
+  font-size: 12px;
+}
+.slice-chart button:last-child {
+  margin-left: auto;
+}
+.slice-view {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background:
+    radial-gradient(ellipse at center, #17243a55, #030712be),
+    url('/maps/stars_milky_way.jpg') center/cover;
+  padding: clamp(14px, 3vh, 36px) 12px;
+}
+.slice-summary {
+  justify-content: center;
+  gap: 3vw;
+  color: #b2c2d9;
+  font-size: 13px;
+}
+.slice-summary b {
+  font-weight: 550;
+  color: white;
+  margin-left: 6px;
+  font-size: 16px;
+}
+.slice-planet {
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.slice-disc {
+  position: relative;
+  width: min(88cqh, 88cqw, 830px);
+  aspect-ratio: 1;
+  touch-action: none;
+  cursor: crosshair;
+  isolation: isolate;
+}
+.slice-disc:before,
+.slice-disc:after,
+.slice-disc canvas,
+.slice-disc svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.slice-disc:before {
+  content: '';
+  background: linear-gradient(90deg, #203347, #0d1425);
+  box-shadow:
+    -7px -4px 38px #529cf44a,
+    8px 0 65px #ef711e26;
+}
+.slice-disc:after {
+  content: '';
+  box-shadow:
+    inset 2px 1px 5px #b8e0ffaa,
+    inset -1px 0 4px #ffba7c88;
+  pointer-events: none;
+}
+.slice-disc canvas:nth-child(3) {
+  mix-blend-mode: overlay;
+  opacity: 0.88;
+}
+.slice-disc svg {
+  inset: -2.5%;
+  width: 105%;
+  height: 105%;
+}
+.slice-keys {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+.slice-keys button {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  max-width: 198px;
+  text-align: left;
+  justify-content: stretch;
+  padding: 10px 12px;
+  background: #111a29db;
+  border: 1px solid var(--line);
+}
+.slice-keys button:hover,
+.slice-keys button.on {
+  border-color: #a7cee183;
+  background: #1b2c40;
+}
+.slice-keys i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffe192;
+  margin-right: 7px;
+}
+.slice-keys button:nth-child(2) i {
+  background: #f58246;
+}
+.slice-keys button:last-child i {
+  background: #8ca6bd;
+}
+.slice-keys span {
+  font-size: 12px;
+  color: #d9e1ef;
+}
+.slice-empty {
+  place-self: center;
+  text-align: center;
+  padding: 20px;
+}
+.slice-empty > svg {
+  color: var(--orange);
+  width: 36px;
+  height: 36px;
+}
+@media (max-height: 680px) {
+  .slice-top {
+    padding-block: 7px;
+  }
+  .slice-foot {
+    padding-block: 8px;
+  }
+  .slice-read,
+  .slice-control {
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .slice-slider {
+    gap: 2px;
+  }
+  .slice-read dl {
+    gap: 7px;
+  }
+  .slice-chart {
+    padding-top: 9px;
+  }
+  .slice-keys button {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 1020px) {
+  .slice {
+    --pad: 14px;
+  }
+  .slice-keys button {
+    padding-inline: 5px;
+    text-align: center;
+  }
+  .slice-keys span {
+    white-space: normal;
+  }
+  .slice-summary b {
+    display: block;
+    margin: 0;
+  }
+}
+@media (max-width: 875px) {
+  .slice-body {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: max(425px, 65vh) auto;
+  }
+  .slice-view {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .slice-top {
+    gap: 0;
+  }
+  .slice-top span,
+  .slice-foot span:first-child {
+    display: none;
+  }
+  .slice-read,
+  .slice-control {
+    overflow: visible;
+  }
+}
+@media (max-width: 520px) {
+  .slice-body {
+    grid-template-columns: 1fr;
+  }
+  .slice-top button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .slice-read {
+    order: 1;
+  }
+  .slice-keys {
+    gap: 3px;
+  }
+  .slice-keys span {
+    font-size: 11px;
+  }
+}

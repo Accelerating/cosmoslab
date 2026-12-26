@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+
+release/
+
+# Local documentation captures
+docs/**/*.mp4
+docs/**/*.png
+docs/**/*.webm
+docs/**/*.mov
