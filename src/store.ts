@@ -71,6 +71,7 @@ type State = {
   notebook?: '守恒曲线' | '演化档案' | '分支对比'
   until?: number
   observing?: Mode
+  galaxy?: boolean
   study?: Study
   w: World
   sceneName: Scene
@@ -543,6 +544,7 @@ export function startSimulation() {
       (d ? d.climate || d.interior : s.environment) ||
       s.notebook ||
       s.observing ||
+      s.galaxy ||
       pending ||
       document.hidden ||
       !s.paths ||

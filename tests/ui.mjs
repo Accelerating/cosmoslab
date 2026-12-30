@@ -26,6 +26,22 @@ window.HTMLCanvasElement.prototype.getContext = () => null
 globalThis.setInterval = window.setInterval
 globalThis.clearInterval = window.clearInterval
 globalThis.confirm = () => true
+// Vite's modulepreload polyfill requests file URLs under Node; use the real built bytes.
+const networkFetch = globalThis.fetch
+globalThis.fetch = (input, options) => {
+  const url = String(input)
+  if (url.startsWith(new URL('../dist/', import.meta.url).href))
+    return Promise.resolve(new Response(readFileSync(new URL(url))))
+  return networkFetch(input, options)
+}
+// JSDOM does not fetch dynamically preloaded stylesheets; acknowledge the link.
+const stylesheetObserver = new window.MutationObserver((records) => {
+  for (const record of records) for (const node of record.addedNodes) {
+    if (node instanceof window.HTMLLinkElement && node.rel === 'stylesheet')
+      node.dispatchEvent(new window.Event('load'))
+  }
+})
+stylesheetObserver.observe(document.head, { childList: true })
 const threads = []
 class WebWorker {
   constructor(url) {
@@ -57,7 +73,7 @@ const find = (name) =>
   [...document.querySelectorAll('button')].find(
     (el) => el.title === name || el.textContent.startsWith(name),
   )
-async function until(predicate, attempts = 150) {
+async function until(predicate, attempts = 600) {
   for (let i = 0; i < attempts; i++) {
     if (predicate()) return
     await wait(10)
@@ -88,6 +104,21 @@ try {
   globalThis.Worker = WebWorker
   await click('重试计算线程')
   await until(() => !find('重试计算线程'))
+  await click('星系碰撞')
+  await until(() => document.querySelector('[aria-label="双星系三维模拟"]'))
+  await until(() => !find('播放星系模拟')?.disabled && !!document.querySelector('.galaxy-readings b')?.textContent.match(/\d/))
+  assert.match(text(), /双星系 \/ 限制性引力模拟/)
+  await click('播放星系模拟')
+  await until(() => Number(document.querySelector('.galaxy-time progress').value) > 0)
+  await click('暂停星系模拟')
+  await click('重新开始星系实验')
+  await until(() => Number(document.querySelector('.galaxy-time progress').value) === 0)
+  await click('掠过成尾')
+  await until(() => !find('播放星系模拟')?.disabled)
+  assert.equal(document.querySelector('[aria-label="B / A 质量比"]').value, '0.45')
+  await click('返回沙盒')
+  await until(() => text().includes('9 个天体'))
+  console.log('Galaxy production UI passed: lazy load, worker, play/pause, reset, preset, return')
   await click('视图选项')
   const selectedMode = () => document.querySelector('.scale-options [aria-pressed=true]').textContent
   assert.equal(selectedMode(), '等比大小')
@@ -137,6 +168,7 @@ try {
   await until(() => text().includes('保存失败'))
   assert.ok(find('导出'))
   globalThis.indexedDB = db
+  await until(() => !!find('保存到本机') && !find('保存到本机').disabled)
   await click('保存到本机')
   await until(() => text().includes('已保存'))
   await click('地月系统')
@@ -720,6 +752,7 @@ try {
     'Production DOM smoke test passed: scene selection, edit, prediction, stepping, worker, save/load, add/copy/delete, reset cancellation, WebGL fallback',
   )
 } finally {
+  stylesheetObserver.disconnect()
   for (const w of threads) await w.terminate()
   window.close()
   process.exitCode ??= 0

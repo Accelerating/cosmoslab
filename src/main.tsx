@@ -13,7 +13,7 @@ import { Observatory } from './Observatory'
 import { Experiment } from './Experiment'
 import { Environment } from './Environment'
 import { createRoot } from 'react-dom/client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import {
   BookOpen,
   Magnet,
@@ -91,6 +91,9 @@ import { database, validate, type Save as SaveFile } from './save'
 import { Viewport } from './Viewport'
 import { Editor, Inspector, Badge, fmt } from './Editor'
 import './style.css'
+
+const GalaxyLab = lazy(() => import('./GalaxyLab'))
+const openGalaxy = () => set({ galaxy: true, running: false, until: undefined, actual: 0, panel: '' })
 
 const rates = [1, 60, 600, 3600, 21600, DAY, 7 * DAY, 30 * DAY, 365 * DAY, 3650 * DAY]
 const rateLabels = [
@@ -279,6 +282,7 @@ function MenuPanel({ replace }: { replace: (p: Pending) => void }) {
             黑洞观测
           </button>
         </div>
+        <Option icon={Sparkles} name="星系碰撞" detail="交会、潮汐尾与星桥 · 独立实验" action={openGalaxy} />
         {scenes.map((name, i) => (
           <Option
             key={name}
@@ -595,6 +599,8 @@ function MenuPanel({ replace }: { replace: (p: Pending) => void }) {
         <p>
           前后遮挡时可拖动视角，或在天体详情中选择参考系，查看球面间距。只有发生实际接触才会触发撞击。恒星喷发和表面亮纹是电影视图的视觉效果。
         </p>
+        <h4>星系碰撞</h4>
+        <p>从顶部或场景菜单进入独立星系实验，改变交会参数并观察数千颗示踪恒星。返回时主沙盒保持暂停，原有存档不会变更。</p>
         <h4>实验库</h4>
         <p>
           打开顶部的实验库，从实景卡片选取实验。可从快照重放，或进入后按 B 比较分支。载入实验时自动暂停。
@@ -732,6 +738,9 @@ function Header({ replace }: { replace: (p: Pending) => void }) {
       >
         <BookOpen />
         <span>实验库</span>
+      </button>
+      <button className="library-link galaxy-link" title="星系碰撞" aria-label="星系碰撞" onClick={openGalaxy}>
+        <Sparkles /> <span>星系碰撞</span>
       </button>
       {s.sceneName !== '星云实验' && (
         <button
@@ -1033,6 +1042,7 @@ function App() {
     function keys(e: KeyboardEvent) {
       if (
         get().observing ||
+        get().galaxy ||
         get().panel === '实验库' ||
         e.isComposing ||
         e.altKey ||
@@ -1089,8 +1099,13 @@ function App() {
   }, [pending])
   return (
     <>
-      <Viewport />
-      {s.workerError && (
+      {!s.galaxy && <Viewport />}
+      {s.galaxy && (
+        <Suspense fallback={<div className="worker-failure glass" role="status">载入星系实验…</div>}>
+          <GalaxyLab close={() => set({ galaxy: false })} />
+        </Suspense>
+      )}
+      {!s.galaxy && s.workerError && (
         <div className="worker-failure glass" role="alert">
           计算线程不可用，模拟已暂停。可先导出存档。
           <button onClick={() => retryWorker((n) => n + 1)}>重试计算线程</button>
@@ -1110,6 +1125,7 @@ function App() {
       {s.panel !== '实验库' &&
         !s.notebook &&
         !s.observing &&
+        !s.galaxy &&
         !s.hidden &&
         !s.draft &&
         !s.batch &&
@@ -1170,7 +1186,7 @@ function App() {
           </div>
         </div>
       )}
-      {!s.notebook && s.notice && (
+      {!s.galaxy && !s.notebook && s.notice && (
         <div className="toast" role="status">
           {s.notice}
         </div>
